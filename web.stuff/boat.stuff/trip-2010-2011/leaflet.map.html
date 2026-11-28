@@ -26,7 +26,7 @@
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script-->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI=" crossorigin=""/>
     <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js" integrity="sha256-WBkoXOwTeyKclOHuWtc+i2uENFpDZ9YPdf5Hf+D7ewM=" crossorigin=""></script>
-  
+
 </head>
 <body style='font-family: "Source Code Pro", "Courier New", Helvetica, Geneva; font-weight: bold;'>
 
@@ -57,7 +57,7 @@ OpenSource JavaScript map API at <a href="https://leafletjs.com/" target="leafle
             <div id="curr-pos"></div>
         </td>
     </tr>
-</table>    
+</table>
 
 <script type="text/javascript">
 
@@ -83,24 +83,6 @@ OpenSource JavaScript map API at <a href="https://leafletjs.com/" target="leafle
 
     let map = L.map('mapid'); // .setView([currentLatitude, currentLongitude], 13);
 
-    // L.tileLayer('https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}', {
-    //     accessToken: 'pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw',
-    //     maxZoom: 18,
-    //     attribution: 'Map data &copy; <a href="http://openstreetmap.org">OpenStreetMap</a> contributors, ' +
-    //     '<a href="http://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>, ' +
-    //     'Imagery © <a href="http://mapbox.com">Mapbox</a>',
-    //     id: 'mapbox.streets'
-    // }).addTo(map);
-
-    // L.tileLayer('https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}', {
-    //     accessToken: 'pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw',
-    //     attribution: '© <a href="https://www.mapbox.com/about/maps/">Mapbox</a> © <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> <strong><a href="https://www.mapbox.com/map-feedback/" target="_blank">Improve this map</a></strong>',
-    //     tileSize: 512,
-    //     maxZoom: 18,
-    //     zoomOffset: -1,
-    //     id: 'mapbox/streets-v11'
-    // }).addTo(map);
-
     // const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 	// 	maxZoom: 19,
 	// 	attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -116,6 +98,10 @@ OpenSource JavaScript map API at <a href="https://leafletjs.com/" target="leafle
         maxZoom: 19,
         attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         opacity: 0.5
+    }).addTo(map);
+
+    const tileOpenSeaMap = L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', {
+        attribution: 'Map data: &copy; <a href="https://www.openseamap.org">OpenSeaMap</a> contributors'
     }).addTo(map);
 
     let latlngs = [
