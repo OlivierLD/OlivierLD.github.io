@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"> <!-- Pas seulement... -->
 <!--
- | Wiith Leaflets, and Open Sea Map
+ | With Leaflets, and Open Sea Map...
  | Available from http://leafletjs.com/
  | Tutorials and examples at https://leafletjs.com/examples.html
  | Note: No native way to change orientation
@@ -39,6 +39,16 @@ a.list-link:hover {
 
 dialog[open] {
     -webkit-animation: myFadeIn 3.0s ease normal;
+    animation: myFadeIn 3.0s ease normal;
+}
+
+@keyframes myFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @-webkit-keyframes myFadeIn {
@@ -423,7 +433,6 @@ input:checked + .slider:before {
 .switch-element {
   place-self: flex-start; /* center; */
 }
-
   </style>
 
   <script type="module" src="../../../webcomponents/widgets/slideshow/SlideShow.js"></script>
@@ -518,7 +527,6 @@ input:checked + .slider:before {
   <div class="page-content"> <!-- style="display: grid; grid-template-columns: 50% 50%;" -->
     <div style="vertical-align: top;">
 
-
         <div style="display: grid; grid-template-columns: auto auto auto; margin: 10px 0 5px 0;">
             <div class="switch-container" style="text-align: left;" title="Chart layers">
                 <label class="switch switch-element">
@@ -549,7 +557,6 @@ input:checked + .slider:before {
                 <span class="switch-element" id="carto-label-4">Sounding, <a href="https://map.openseamap.org/" target="_blank">OpenSeaMap</a></span>
             </div>
         </div>
-
 
         <!-- Column 1 -->
         <div id="mapid" class="map-content" style="/*height: 100%;*/ box-shadow: 4px 4px 8px grey, 0 0 25px white, 0 0 7px cyan;"></div>
@@ -853,14 +860,14 @@ Voir ici le <a href="./journal.pdf" target="_new">journal de bord</a>.
     map.setView([currentLatitude, currentLongitude], 6);
 
     // The track on the chart
-    let latlngs = [{     // Norderney
+    let latlngs = [{ // Norderney
         "lat": 53.70270266018541,
-        "lng": 7.166024342400719,
+        "lng": 7.166024342400719 /*,
         "gridSquare": "IN42vi",
         "googlePlusCode": "8CJF9R2C+33",
         "sog": 3.79,
         "cog": 25.17,
-        "rmcDate": "2026-08-22 07:16:32 UTC"
+        "rmcDate": "2026-08-22 07:16:32 UTC" */
     }, {
         "lat": 53.70179837452406,
         "lng": 7.162755816840592
@@ -1093,8 +1100,9 @@ Voir ici le <a href="./journal.pdf" target="_new">journal de bord</a>.
                    .bindPopup('<b>' + mark.name + '</b><br/>' + mark.content); // .openPopup();
         });
 
-        // Extra markers
-
+        /*
+         * Extra markers
+         */
         // Leaving Norderney
         let imgSrc = "./pix/17.jpg";
         let lat = 53.69899967474361;
