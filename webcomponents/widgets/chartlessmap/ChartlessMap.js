@@ -2,12 +2,11 @@
  * This is the chartless-map Web Component.
  * Can be used to plot a grid, markers, tracks... without having to have a cartography available. (or
  * a device supporting it).
- * 
+ *
  * Supported projection(s):
  * - Mercator
- * 
+ *
  * With callbacks.
- * Also see the plotMark method. Uses pre-defined marker shapes (default, green, red, card-n, ard-s, card-e, card-w, sp, is-dng)
  */
 
 const chartlessMapVerbose = false;
@@ -18,10 +17,25 @@ const chartlessMapDefaultColorConfig = {
 	bgColor: 'white',
 	gridColor: 'rgba(0, 0, 0, 0.7)',
 	fgColor: 'silver',
+	markerAndTrackColor: 'blue',
+	targetColor: 'green',
+	borderColor: 'blue',
 	valueFont: 'Courier New'
 };
 
-import * as Utilities from "../utilities/Utilities.js";
+import * as Utilities from "../../utils/Utilities.js";
+
+if (Math.toRadians === undefined) {
+	Math.toRadians = (deg) => {
+		return deg * (Math.PI / 180);
+	};
+}
+
+if (Math.toDegrees === undefined) {
+	Math.toDegrees = (rad) => {
+		return rad * (180 / Math.PI);
+	};
+}
 
 /* global HTMLElement */
 class ChartlessMap extends HTMLElement {
@@ -54,7 +68,7 @@ class ChartlessMap extends HTMLElement {
 		this._centerLat = 0.0;
 		this._centerLng = 0.0;
 		this._chartWidth = 10.0;
-		this._projection = "MERCATOR";
+		this._projection = "MERCATOR"; // TODO Add ANAXIMANDRE, LAMBERT
 
 		this._doBefore = function(graphDisplay, context) {}; // Do-nothing by default
 		this._doAfter = function(graphDisplay, context) {};  // Do-nothing by default
@@ -63,9 +77,13 @@ class ChartlessMap extends HTMLElement {
 		this._previousClassName = "";
 		this.chartlessMapColorConfig = chartlessMapDefaultColorConfig;
 
+		this._clickHandler = null;
+		this._delayedRepaint = false;
+
 		let instance = this;
 		let mouseIsDown = false;
 		let lastDraggedPos = null;
+		let mouseDownPos = null;
 
 		this.canvas.addEventListener('mousedown', function(evt) {
 			// console.log("Mouse down");
@@ -75,15 +93,31 @@ class ChartlessMap extends HTMLElement {
 			let y = evt.clientY - rect.top;
 			let pos = instance.canvasToPos(x, y);
 			lastDraggedPos = { x: x, y: y, pos: pos };
+			mouseDownPos = lastDraggedPos;
 		});
 
 		this.canvas.addEventListener('mouseup', function(evt) {
 			// console.log("Mouse up");
 			mouseIsDown = false;
+			// Substitute mouseclick here.
+			if (true) {
+				let rect = evt.currentTarget.getBoundingClientRect();
+				let x = evt.clientX - rect.left;
+				let y = evt.clientY - rect.top;
+				let pos = instance.canvasToPos(x, y);
+				if (mouseDownPos.x === x && mouseDownPos.y === y) {
+					console.log("Mouse was just clicked !!!");
+					if (instance._clickHandler !== null) {
+						instance._clickHandler({ x: Math.round(x), y: Math.round(y), pos: pos });
+					} else {
+						console.log(`Click at ${Math.round(x)} / ${Math.round(y)}: ${JSON.stringify(pos)} => ${ChartlessMap.decToSex(pos.lat, "NS")} / ${ChartlessMap.decToSex(pos.lng, "EW")}`);
+					}
+				}
+			}
 			lastDraggedPos = null;
 		});
 
-		// Attach a mousemovelistener to the canvas
+		// Attach a mousemove listener to the canvas
 		this.canvas.addEventListener('mousemove', function(evt) {
 
 			let rect = evt.currentTarget.getBoundingClientRect();
@@ -112,6 +146,20 @@ class ChartlessMap extends HTMLElement {
 					instance.centerLng = newCenterLng;
 					lastDraggedPos = { x: x, y: y, pos: mousePos };
 				}
+			}
+		});
+		this.canvas.addEventListener('click-or-so', function(evt) { // Dummy stuff...
+			// console.log("onClick", event);
+			let rect = evt.currentTarget.getBoundingClientRect();
+			let x = evt.clientX - rect.left;
+			let y = evt.clientY - rect.top;
+
+			let pos = instance.canvasToPos(x, y);
+			// this.dispatchEvent(new CustomEvent('click', { detail: pos }));
+			if (instance._clickHandler !== null) {
+				instance._clickHandler({ x: Math.round(x), y: Math.round(y), pos: pos });
+			} else {
+				console.log(`Click at ${Math.round(x)} / ${Math.round(y)}: ${JSON.stringify(pos)} => ${ChartlessMap.decToSex(pos.lat, "NS")} / ${ChartlessMap.decToSex(pos.lng, "EW")}`);
 			}
 		});
 
@@ -163,7 +211,9 @@ class ChartlessMap extends HTMLElement {
 			default:
 				break;
 		}
-		this.repaint();
+		if (!this._delayedRepaint) {
+			this.repaint();
+		}
 	}
 
 	// Called whenever the custom element has been moved into a new document.
@@ -233,6 +283,10 @@ class ChartlessMap extends HTMLElement {
 		return this._shadowRoot;
 	}
 
+	get colorConfig() {
+		return this.chartlessMapColorConfig;
+	}
+
 	// Component methods
 	getColorConfig(classNames) {
 		let colorConfig = chartlessMapDefaultColorConfig;
@@ -266,6 +320,15 @@ class ChartlessMap extends HTMLElement {
 											break;
 										case '--value-font':
 											colorConfig.valueFont = value;
+											break;
+										case '--marker-and-track-color':
+											colorConfig.markerAndTrackColor = value;
+											break;
+										case '--target-color':
+											colorConfig.targetColor = value;
+											break;
+										case '--border-color':
+											colorConfig.borderColor = value;
 											break;
 										default:
 											break;
@@ -328,7 +391,7 @@ class ChartlessMap extends HTMLElement {
 
 		this._doBefore(this, context);
 
-		// The Grid
+		// The Grid.
 		context.font = "10px Arial";
 		context.fillStyle = this.chartlessMapColorConfig.fgColor;
 		context.strokeStyle = this.chartlessMapColorConfig.gridColor;
@@ -353,13 +416,22 @@ class ChartlessMap extends HTMLElement {
 		let chartHeight = incLatTop - incLatBottom; // In Increasing Latitude !!
 		// 0.5, 1, 5, 10. To be tuned...
 		// let gridStep = 0.5;
-		let gridStep = Math.min(0.5, Math.round((this._chartWidth / 4) * 10) / 10);
+		// let gridStep = Math.round((this._chartWidth / 4) * 10) / 20;
+		let gridStep = Math.round(this._chartWidth / 4) / 2;
+		// console.log(`GridStep: ${gridStep}, vs ${Math.round((this._chartWidth / 4) * 10) / 20}`);
+		if (gridStep === 0) {
+			gridStep = Math.round((this._chartWidth / 4) * 10) / 8; // because we have a (width / 4)
+		}
+
 		if (chartlessMapVerbose) {
 			console.log(`GridStep: ${gridStep}`);
 		}
 
 		let lngDegreesToPixels = this._width / this._chartWidth;
 		let firstWestMeridian = parseFloat((lngLeft - gridStep).toFixed(0));
+		if (chartlessMapVerbose) {
+			console.log(`firstWestMeridian: ${firstWestMeridian}`);
+		}
 		for (let g=firstWestMeridian; g<lngRight && gridStep>0; g+=gridStep) {
 			// console.log(`Between ${ChartlessMap.decToSex(lngLeft, "EW")} (${lngLeft}) and ${ChartlessMap.decToSex(lngRight, "EW")} (${lngRight}), drawing meridian at ${ChartlessMap.decToSex(g, "EW")}`);
 			let x = (g - lngLeft) * lngDegreesToPixels;
@@ -376,7 +448,7 @@ class ChartlessMap extends HTMLElement {
 			context.translate(Math.round(x + 5), 0); // len / 2);
 			context.rotate(Math.PI / 2);
 			context.fillText(label, 1, 1); //i * xScale, cHeight - (len));
-	  
+
 			context.stroke();
 			context.closePath();
 			context.restore();
@@ -429,7 +501,7 @@ class ChartlessMap extends HTMLElement {
 			context.arc(center.x, center.y, 10, 0, 2 * Math.PI, false);
 			context.stroke();
 			context.closePath();
-		
+
 			context.restore();
 		}
 
@@ -471,6 +543,11 @@ class ChartlessMap extends HTMLElement {
 		let dec = absVal - intValue;
 		let i = intValue;
 		dec *= 60;
+		// Rounding pb
+		if (parseFloat(dec.toFixed(2)) == 60.0) {
+			i += 1;
+			dec = 0;
+		}
 //    var s = i + "°" + dec.toFixed(2) + "'";
 //    var s = i + String.fromCharCode(176) + dec.toFixed(2) + "'";
 		let s = "";
@@ -495,11 +572,21 @@ class ChartlessMap extends HTMLElement {
 		return ChartlessMap.decToSex(val, ns_ew);
 	}
 
+	/**
+	 * Latitude to Increasing Latitude
+	 * @param {number} lat
+	 * @returns the increasing latitude
+	 */
 	static getIncLat(lat) {
 		let il = Math.log(Math.tan((Math.PI / 4) + (Math.toRadians(lat) / 2)));
 		return Math.toDegrees(il);
 	}
 
+	/**
+	 * Increasing latitude to latitude
+	 * @param {number} il
+	 * @returns the corresponding latitude
+	 */
 	static getInvIncLat(il) {
 		let ret = Math.toRadians(il);
 		ret = Math.exp(ret);
@@ -510,11 +597,11 @@ class ChartlessMap extends HTMLElement {
 		return ret;
 	}
 
-	static posToCanvas(lat, 
-		               lng, 
-					   projection, 
-					   centerLat, 
-					   centerLng, 
+	static posToCanvas(lat,
+		               lng,
+					   projection,
+					   centerLat,
+					   centerLng,
 					   chartWidth,
 					   canvasWidth,
 					   canvasHeight) {
@@ -551,20 +638,20 @@ class ChartlessMap extends HTMLElement {
 
 	// Wowow !! THIS is smart (static vs non-static) !
 	posToCanvas(lat, lng) {
-		return ChartlessMap.posToCanvas(lat, lng, 
-										this._projection, 
-										this._centerLat, 
-										this._centerLng, 
+		return ChartlessMap.posToCanvas(lat, lng,
+										this._projection,
+										this._centerLat,
+										this._centerLng,
 										this._chartWidth,
 										this._width,
 										this._height);
 	}
 
-	static canvasToPos(x, 
-					   y, 
-					   projection, 
-					   centerLat, 
-					   centerLng, 
+	static canvasToPos(x,
+					   y,
+					   projection,
+					   centerLat,
+					   centerLng,
 					   chartWidth,
 					   canvasWidth,
 					   canvasHeight) {
@@ -588,22 +675,23 @@ class ChartlessMap extends HTMLElement {
 	}
 
 	canvasToPos(x, y) {
-		return ChartlessMap.canvasToPos(x, y, 
-										this._projection, 
-										this._centerLat, 
-										this._centerLng, 
+		return ChartlessMap.canvasToPos(x, y,
+										this._projection,
+										this._centerLat,
+										this._centerLng,
 										this._chartWidth,
 										this._width,
 										this._height);
 	}
 
 	// Markers (display)  displays
-	plotMark(context, marker, markerRadius, beaconHeight, defaultColor, extraData) {
+	plotMark(context, marker, markerRadius, beaconHeight, defaultColor, extraData, withLabel = true) {
 		let lat = marker.latitude;
 		let lng = marker.longitude;
 		let label = marker.label;
 		let markType = marker.type || 'default'; // Can be undefined or null
-		
+
+		// The shape of the mark
 		let canvasCoord = this.posToCanvas(lat, lng);
 		switch (markType) {
 			case 'red':
@@ -669,7 +757,7 @@ class ChartlessMap extends HTMLElement {
 				break;
 			case 'card-n':
 				context.save();
-				context.strokeStyle = 'black';
+				context.strokeStyle = 'gray'; // outline
 				// Crosshair
 				context.lineWidth = 0.5;
 				context.beginPath();
@@ -724,7 +812,7 @@ class ChartlessMap extends HTMLElement {
 				break;
 			case 'card-s':
 				context.save();
-				context.strokeStyle = 'black';
+				context.strokeStyle = 'gray'; // outline
 				// Crosshair
 				context.lineWidth = 0.5;
 				context.beginPath();
@@ -779,7 +867,7 @@ class ChartlessMap extends HTMLElement {
 				break;
 			case 'card-e':
 				context.save();
-				context.strokeStyle = 'black';
+				context.strokeStyle = 'gray'; // outline
 				// Crosshair
 				context.lineWidth = 0.5;
 				context.beginPath();
@@ -843,7 +931,7 @@ class ChartlessMap extends HTMLElement {
 				break;
 			case 'card-w':
 				context.save();
-				context.strokeStyle = 'black';
+				context.strokeStyle = 'gray'; // outline
 				// Crosshair
 				context.lineWidth = 0.5;
 				context.beginPath();
@@ -907,7 +995,7 @@ class ChartlessMap extends HTMLElement {
 				break;
 			case 'sp':
 				context.save();
-				context.strokeStyle = 'black';
+				context.strokeStyle = 'gray'; // 'black';  // Outline
 				context.fillStyle = 'yellow';
 				// Crosshair
 				context.lineWidth = 0.5;
@@ -946,7 +1034,7 @@ class ChartlessMap extends HTMLElement {
 				break;
 			case 'is-dng':
 				context.save();
-				context.strokeStyle = 'black';
+				context.strokeStyle = 'gray'; // outline
 				// Crosshair
 				context.lineWidth = 0.5;
 				context.beginPath();
@@ -1004,6 +1092,43 @@ class ChartlessMap extends HTMLElement {
 				context.fill();
 				context.restore();
 				break;
+			case 'red-triangle':
+			case 'green-triangle':
+			case 'blue-triangle':
+				context.save();
+				context.strokeStyle = defaultColor;
+				// Crosshair
+				context.lineWidth = 0.5;
+				context.beginPath();
+				context.moveTo(canvasCoord.x - markerRadius, canvasCoord.y);
+				context.lineTo(canvasCoord.x + markerRadius, canvasCoord.y);
+				context.moveTo(canvasCoord.x, canvasCoord.y - markerRadius);
+				context.lineTo(canvasCoord.x, canvasCoord.y + markerRadius);
+				context.stroke();
+				context.closePath();
+				// The triangle
+                // console.log("Will draw a triangle");
+                if (markType === 'red-triangle') {
+                    context.strokeStyle = "red";
+                } else if (markType === 'green-triangle') {
+                    context.strokeStyle = "green";
+                } else if (markType === 'blue-triangle') {
+                    context.strokeStyle = "blue";
+                }
+                context.lineWidth = 2;
+                context.beginPath();
+                const triangleSide = 30;
+                // Define the start point
+                context.moveTo(canvasCoord.x, canvasCoord.y - ((triangleSide / 2) * Math.cos(Math.toRadians(30)))); // top
+                // Define points
+                context.lineTo(canvasCoord.x + (triangleSide / 2), canvasCoord.y + ((triangleSide / 2) * Math.cos(Math.toRadians(30)))); // bottom right
+                context.lineTo(canvasCoord.x - (triangleSide / 2), canvasCoord.y + ((triangleSide / 2) * Math.cos(Math.toRadians(30)))); // bottom left
+                context.lineTo(canvasCoord.x, canvasCoord.y - ((triangleSide / 2) * Math.cos(Math.toRadians(30))));  // top
+
+                // Draw it
+                context.stroke();
+				context.restore();
+                break;
 			case 'default':
 			default:
 				context.save();
@@ -1026,15 +1151,17 @@ class ChartlessMap extends HTMLElement {
 				context.restore();
 				break;
 		}
-		// Label
-		context.font = "bold 12px Arial";
-		context.fillStyle = defaultColor;
-		context.fillText(label, canvasCoord.x + markerRadius + 2, canvasCoord.y);
-		if (extraData !== null) {
-			context.font = "12px Arial";
-			extraData.forEach((line, idx) => {
-				context.fillText(line, canvasCoord.x + markerRadius + 2, canvasCoord.y + (12 * (idx + 1)));
-			}); 
+		// Label of the mark, and extra lines
+		if (withLabel) {
+			context.font = "bold 12px Arial";
+			context.fillStyle = defaultColor;
+			context.fillText(label, canvasCoord.x + markerRadius + 2, canvasCoord.y);
+			if (extraData !== null) { // Optional extra lines, near the label
+				context.font = "12px Arial";
+				extraData.forEach((line, idx) => {
+					context.fillText(line, canvasCoord.x + markerRadius + 2, canvasCoord.y + (12 * (idx + (label.trim().length == 0 ? 0 : 1))));
+				});
+			}
 		}
 		context.closePath();
 	}

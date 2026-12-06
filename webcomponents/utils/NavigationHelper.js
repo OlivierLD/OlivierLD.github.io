@@ -15,27 +15,27 @@
  *  - Declination (possibly from RMC), deviation, from the dev curve
  */
 
-// TODO VMGs
-
 if (Math.toRadians === undefined) {
-	Math.toRadians = function(deg) {
+	Math.toRadians = (deg) => {
 		return deg * (Math.PI / 180);
 	};
 }
 
 if (Math.toDegrees === undefined) {
-	Math.toDegrees = function(rad) {
+	Math.toDegrees = (rad) => {
 		return rad * (180 / Math.PI);
 	};
 }
 
+// console.log("In NavigationHelper");
+
 let NavigationHelper = {
 
-	twCalculator: function (
+	twCalculator: (
 			aws, awsCoeff,
 			awa, awaOffset,
 			hdg, hdgOffset,
-			sog, cog) {
+			sog, cog) => {
 		let twa = 0, tws = -1, twd = 0;
 		try {
 			// Warning, the MHU is carried by the boat, that has the HDG...
@@ -80,11 +80,11 @@ let NavigationHelper = {
 		return {'twa': twa, 'tws': tws, 'twd': twd};
 	},
 
-	currentCalculator: function (
+	currentCalculator: (
 			bsp, bspCoeff,
 			hdg, hdgOffset,
 			leeway,
-			sog, cog) {
+			sog, cog) => {
 		let cdr = 0, csp = 0;
 
 		let rsX = ((bsp * bspCoeff) * Math.sin(Math.toRadians((hdg + hdgOffset) + leeway)));
@@ -95,12 +95,15 @@ let NavigationHelper = {
 		let a = (rsX - rfX);
 		let b = (rfY - rsY);
 		csp = Math.sqrt((a * a) + (b * b));
-		cdr = this.directionFinder(a, b);
+		cdr = NavigationHelper.directionFinder(a, b);
 
 		return {'cdr': cdr, 'csp': csp};
 	},
 
-	directionFinder: function(x, y) {
+	directionFinder: (x, y) => {
+
+		// TODO Replace with getDir in Utilities.js (atan2)
+
 		let dir = 0.0;
 		if (y != 0) {
 			dir = Math.toDegrees(Math.atan(x / y));
@@ -133,7 +136,7 @@ let NavigationHelper = {
 		return dir;
 	},
 
-	leewayEvaluator: function (awa, maxLeeway) {
+	leewayEvaluator: (awa, maxLeeway) => {
 		let _awa = awa;
 		if (_awa < 0) {
 			_awa += 360;
@@ -150,19 +153,19 @@ let NavigationHelper = {
 		return leeway;
 	},
 
-	variationCalculator: function (D, d) {
+	variationCalculator: (D, d) => {
 		return D + d;
 	},
 
-	hdgFromHdc: function (hdc, D, d) {
-		let hdg = (hdc + this.variationCalculator(D, d)) % 360;
+	hdgFromHdc: (hdc, D, d) => {
+		let hdg = (hdc + NavigationHelper.variationCalculator(D, d)) % 360;
 		while (hdg < 0) {
 			hdg += 360;
 		}
 		return hdg;
 	},
 
-	vmgCalculator: function(sog, cog, twd, twa, bsp, hdg, b2wp) {
+	vmgCalculator: (sog, cog, twd, twa, bsp, hdg, b2wp) => {
 		let vmgWind = null;
 		let vmgWayPoint = null;
 		try {
@@ -193,5 +196,58 @@ let NavigationHelper = {
 			console.log(error);
 		}
 		return { 'vmgWind': vmgWind, 'vmgWayPoint': vmgWayPoint };
-	}
+	},
+
+    /**
+     * Calculate GC distance (aka ortho) between from and to
+     * @param {object} from { lat:xx.xx, lng: xx.xx } values in radians
+     * @param {object} to { lat:xx.xx, lng: xx.xx } values in radians
+     * @returns float in radians
+     */
+    getGCDistance: function(from, to) {  // lat & lng in radians, returned in radians
+        if (from === undefined || to === undefined) {
+            throw ({err: "From and To are required"});
+        }
+        let cos = Math.sin(from.lat) * Math.sin(to.lat) + Math.cos(from.lat) * Math.cos(to.lat) * Math.cos(to.lng - from.lng);
+        return Math.acos(cos);
+    },
+
+    /**
+     * Calculate GC distance (aka ortho) between from and to
+     * @param {object} from { lat:xx.xx, lng: xx.xx } values in radians
+     * @param {object} to { lat:xx.xx, lng: xx.xx } values in radians
+     * @returns float in degrees
+     */
+    getGCDistanceInDegrees: function(from, to) {  // lat & lng in radians
+        return Math.toDegrees(this.getGCDistance(from, to));
+    },
+
+    /**
+     * Calculate GC distance (aka ortho) between from and to
+     * @param {object} from { lat:xx.xx, lng: xx.xx } values in radians
+     * @param {object} to { lat:xx.xx, lng: xx.xx } values in radians
+     * @returns float in minutes (nantical miles)
+     */
+    getGCDistanceInNM: function(from, to) {   // lat & lng in radians
+        return (this.getGCDistanceInDegrees(from, to) * 60);
+    },
+
+    // All in radians
+    getBearing: function(from, to) {
+        // Bearing β = atan2(X,Y)
+        // X = cos to.lat * sin ∆G
+        // Y = cos from.lng * sin to.lng – sin from.lng * cos to.lng * cos ∆G
+        let deltaG = to.lng - from.lng;
+        let X = Math.cos(to.lat) * Math.sin(deltaG);
+        let Y = (Math.cos(from.lat) * Math.sin(to.lat)) - (Math.sin(from.lat) * Math.cos(to.lat) * Math.cos(deltaG));
+        return Math.atan2(X, Y);
+    },
+
+    getBearingInDegrees: function(from, to) {
+        let inDegrees = Math.toDegrees(this.getBearing(from, to));
+        if (inDegrees < 0) {
+            inDegrees += 360;
+        }
+        return inDegrees;
+    }
 };
