@@ -155,7 +155,11 @@ button:disabled {
         </li>
       </ul>
       Dans l'&eacute;tat actuel des choses, on utilise ce concept de Chartless Map (d&eacute;velopp&eacute; dans <a href="https://github.com/OlivierLD/ROB" target="_blank">ROBERT</a>, also see <a href="https://github.com/OlivierLD/ROB/blob/master/raspberry-sailor/MUX-implementations/NMEA-multiplexer-basic/HOWTO.md#chartless-maps" target="_blank">here</a>).<br/>
-      On le compare &agrave; ce qu'on peut faire avec OpenStreetMap et OpenSeaMap, qui sont des services gratuits, mais qui n&eacute;cessitent une connexion internet.<br/>
+      <p style="margin-left: 20px;">
+        Le prinicipe des Chartless Map est de d&eacute;finir des cartes en <code>yaml</code>, avec des marqueurs, des routes, des zones interdites, etc. On peut ensuite afficher ces cartes sur un navigateur web, sur un smartphone ou sur un Raspberry Pi (ou autre) sans avoir besoin d'internet, ni de logiciel de cartographie.
+        Le programme associ&eacute; est capable de d&eacute;tecter collisions et proximit&eacute;s&nbsp;; quand celles-ci sont d&eacute;tect&eacute;es, on ressort ses cartes en papier.
+      </p>
+      On compare ce concept &agrave; ce qu'on peut faire avec OpenStreetMap et OpenSeaMap, qui sont des services gratuits, mais qui n&eacute;cessitent une connexion internet.<br/>
       Avec les Chartless Maps (d&eacute;finies en <code>yaml</code>, voir &agrave; droite. On fournit des outils graphiques pour ce genre de travail), on n'a pas besoin d'internet (ce qui permet aussi de ne pas &ecirc;tre &agrave; la merci de philanthropes comme Adolf Musk), mais il faut avoir prepar&eacute; ses cartes &agrave; l'avance.<br/>
       Les d&eacute;tection d'obstacles sont possibles.
       <br/>
