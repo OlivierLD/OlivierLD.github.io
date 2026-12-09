@@ -202,67 +202,67 @@ button:disabled {
 
 <div style="display: grid; grid-template-columns: auto auto; justify-content: space-evenly;">
 
-      <div>
-        <!-- The map container -->
-  			<div id="mapid" class="map-content" style="width: 1000px; height: 600px; box-shadow: 4px 4px 8px grey, 0 0 25px white, 0 0 7px cyan;"></div>
-        <div>
-          <div>
-            Layers:
-            <input type="checkbox" id="with-sat" onchange="setLayers();">Sat Picture
-            <input type="checkbox" id="with-street-map" onchange="setLayers();" checked>Street Map
-            <input type="checkbox" id="with-open-sea-map" onchange="setLayers();" checked>OpenSeaMap
-            <input type="checkbox" id="with-open-sea-map-depth" onchange="setLayers();">OpenSeaMap Depth
-          </div>
-          <div><small>Play with layers. Last checked on top! Zoom In to see OpenSeaMap details.</small></div>
-        </div>
-      </div>
-
-      <!-- Mouse position -->
-      <div style="vertical-align: top; margin-left: 5px; min-width: 400px;">
-				<div style="border: 2px solid black; border-radius: 5px;">
-					<div style="padding-left: 10px; color: black; text-align: left; font-style: italic;">Mouse Position</div>
-					<div style="display: grid; grid-template-columns: 50% 50%;">
-						<div id="curr-pos" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
-						<div id="curr-pos-raw" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
-					</div>
-				</div>
+	<div style="margin: 5px;">
+		<!-- The open map container -->
+		<div id="mapid" class="map-content" style="width: 1000px; height: 600px; box-shadow: 4px 4px 8px grey, 0 0 25px white, 0 0 7px cyan;"></div>
+		<div style="padding: 5px; border: 3px solid silver; border-radius: 5px; margin-top: 5px; box-shadow: 4px 4px 8px grey, 0 0 25px white, 0 0 7px cyan;">
+			<div>
+				Layers:
+				<input type="checkbox" id="with-sat" onchange="setLayers();">Sat Picture
+				<input type="checkbox" id="with-street-map" onchange="setLayers();" checked>Street Map
+				<input type="checkbox" id="with-open-sea-map" onchange="setLayers();" checked>OpenSeaMap
+				<input type="checkbox" id="with-open-sea-map-depth" onchange="setLayers();">OpenSeaMap Depth
 			</div>
+			<div><small>Play with layers. Last checked on top! Zoom In to see OpenSeaMap details.</small></div>
+		</div>
+	</div>
 
-			<div class="chart-container" style="border: 1px solid silver; border-radius: 5px; padding: 5px 0px; width: 1000px; height: 600px; box-shadow: 4px 4px 8px grey, 0 0 25px white, 0 0 7px cyan;">
-				<chartless-map id="chartless-map-01"
-							         class="chart-only chartless-map-01"
-							         center-lat="47.0"
-							         center-lng="-3.0"
-							         chart-width="5.0"
-							         width="1000"
-							         height="600"></chartless-map>
-				<!-- Zoom in / out -->
-				<div class="chart-buttons">
-					<button class="zoom-button" onclick="zoomIn();" title="Zoom in">+</button>
-					<br/>
-					<button class="zoom-button" onclick="zoomOut();" title="Zoom out">-</button>
-				</div>
+	<!-- Mouse position -->
+	<div style="vertical-align: top; margin-left: 5px; min-width: 400px;">
+		<div style="border: 2px solid black; border-radius: 5px;">
+			<div style="padding-left: 10px; color: black; text-align: left; font-style: italic;">Mouse Position</div>
+			<div style="display: grid; grid-template-columns: 50% 50%;">
+				<div id="curr-pos" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
+				<div id="curr-pos-raw" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
 			</div>
+		</div>
+	</div>
 
-      <!-- Mouse position -->
-			<div style="vertical-align: top; margin-left: 5px; min-width: 400px;">
-				<div style="border: 2px solid black; border-radius: 5px;">
-					<div style="padding-left: 10px; color: black; text-align: left; font-style: italic;">Mouse Position</div>
-					<div style="display: grid; grid-template-columns: 50% 50%;">
-						<div id="curr-pos-2" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
-						<div id="curr-pos-2-raw" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
-					</div>
-				</div>
-			</div>
+	<div class="chart-container" style="border: 1px solid silver; border-radius: 5px; padding: 5px 0px; width: 1000px; height: 600px; box-shadow: 4px 4px 8px grey, 0 0 25px white, 0 0 7px cyan;">
+		<chartless-map id="chartless-map-01"
+								class="chart-only chartless-map-01"
+								center-lat="47.0"
+								center-lng="-3.0"
+								chart-width="5.0"
+								width="1000"
+								height="600"></chartless-map>
+		<!-- Zoom in / out -->
+		<div class="chart-buttons">
+			<button class="zoom-button" onclick="zoomIn();" title="Zoom in">+</button>
+			<br/>
+			<button class="zoom-button" onclick="zoomOut();" title="Zoom out">-</button>
+		</div>
+	</div>
 
-      <div style="display: grid; grid-template-columns: auto auto auto auto auto auto;">
-				<input type="checkbox" onchange="centerChart(this);" checked>Center Chart on the boat
-				<input type="checkbox" onchange="plotBorders(this);" checked>Plot Borders
-				<input type="checkbox" onchange="plotBorderMarkers(this);">Plot Borders' Markers
-				<!--br/-->
-				<input type="checkbox" onchange="plotMarkers(this);" checked>Plot Markers
-				<input type="checkbox" onchange="distBearing(this);">Dist &amp; Bearings
+	<!-- Mouse position -->
+	<div style="vertical-align: top; margin-left: 5px; min-width: 400px;">
+		<div style="border: 2px solid black; border-radius: 5px;">
+			<div style="padding-left: 10px; color: black; text-align: left; font-style: italic;">Mouse Position</div>
+			<div style="display: grid; grid-template-columns: 50% 50%;">
+				<div id="curr-pos-2" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
+				<div id="curr-pos-2-raw" style="width: 98%; height: 50px; padding: 2px; margin-top: -0px;" title="Cursor's position">&nbsp;<br/>&nbsp;</div>
 			</div>
+		</div>
+	</div>
+
+	<div style="display: grid; grid-template-columns: auto auto auto auto auto auto; padding: 5px; border: 3px solid silver; border-radius: 5px; margin-top: 5px; box-shadow: 4px 4px 8px grey, 0 0 25px white, 0 0 7px cyan;">
+		<input type="checkbox" onchange="centerChart(this);" checked>Center Chart on the boat
+		<input type="checkbox" onchange="plotBorders(this);" checked>Plot Borders
+		<input type="checkbox" onchange="plotBorderMarkers(this);">Plot Borders' Markers
+		<!--br/-->
+		<input type="checkbox" onchange="plotMarkers(this);" checked>Plot Markers
+		<input type="checkbox" onchange="distBearing(this);">Dist &amp; Bearings
+	</div>
 
 </div>
 <hr/>
@@ -272,7 +272,7 @@ button:disabled {
   Pour le moment, on peut r&eacute;sumer les options &agrave; ceci :
   <ol>
     <li>
-      On a suffisament de resources pour faire tourner OpenCPN sur un Raspberry Pi 4 (ou similaire), auquel cas on utilise OpenCPN avec les cartes (KAP) disponibles sur le site d'OpenSeaMap
+      On a suffisament de resources pour faire tourner OpenCPN sur un Raspberry Pi 4 (ou similaire), auquel cas on utilise OpenCPN avec les cartes (KAP) disponibles sur le site d'OpenSeaMap&nbsp;:
       <ul>
         <li><a href="https://ftp.gwdg.de/pub/misc/openstreetmap/openseamap/charts/kap/" target="_blank">KAP Charts</a>.</li>
         <li><a href="https://wiki.openstreetmap.org/wiki/KAP-charts_from_OpenSeaMap" target="_blank">OpenSeaMap</a>, wiki.</li>
@@ -280,7 +280,7 @@ button:disabled {
     </li>
     <li>On n'a pas suffisament de resources pour faire tourner OpenCPN, auquel cas on utilise les Charless Maps.</li>
   </ol>
-  Dans les deux cas, on peut se passer d'internet, mais il faut pr&eacute;parer - ou t&eacute;l&eacute;chareger - les cartes &agrave; l'avance.<br/>
+  Dans les deux cas, on peut se passer d'internet, mais il faut pr&eacute;parer - ou t&eacute;l&eacute;charger - les cartes &agrave; l'avance.<br/>
 </div>
 <hr/>
 Et la suite arrive !
