@@ -357,7 +357,7 @@ function setLayers() {
 		loarChartlessMapOnLeaflet();
 	} else {
 		osmap.eachLayer((layer) => {
-			if (layer instanceof L.Marker) {
+			if (layer instanceof L.Marker || layer instanceof L.Polyline || layer instanceof L.Circle || layer instanceof L.CircleMarker) {  // WOW !!
 				layer.remove();
 			} else {
 				console.log(`Not removing layer ${layer}, type ${ typeof layer }`);
