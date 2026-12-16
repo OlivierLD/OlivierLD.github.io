@@ -245,15 +245,6 @@ function loadData() {
 function loadPlotterData() {
     let map = L.map('mapid'); // .setView([currentLatitude, currentLongitude], 13);
 
-    // L.tileLayer('https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}', {
-    //     accessToken: 'pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw',
-    //     attribution: '© <a href="https://www.mapbox.com/about/maps/">Mapbox</a> © <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> <strong><a href="https://www.mapbox.com/map-feedback/" target="_blank">Improve this map</a></strong>',
-    //     tileSize: 512,
-    //     maxZoom: 18,
-    //     zoomOffset: -1,
-    //     id: 'mapbox/streets-v11'
-    // }).addTo(map);
-
     let mbAttr = 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community';
     let mbUrl = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 
@@ -303,7 +294,7 @@ function getPrm(prmName) {
           value = str;
         }
     }
-//alert(prmName + " = " + value);    
+//alert(prmName + " = " + value);
     return value;
 }
 
