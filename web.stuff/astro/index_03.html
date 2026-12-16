@@ -1167,6 +1167,9 @@ let getQueryParameterByName = (name, url) => {
 };
 
 let translate = (lang) => {
+
+	document.querySelector('html').lang = (lang === 'FR') ? 'fr' : 'en';
+
 	document.getElementById('title-01').innerHTML = (lang === 'FR') ? 'Correction des hauteurs' : 'Sight Reduction';
 	document.getElementById('sub-title-01').innerHTML = (lang === 'FR') ? 'V&eacute;rifiez vos observations et vos calculs' : 'Check your observations and calculations';
 	document.getElementById('label-02').innerHTML = (lang === 'FR') ? 'Date UTC de l\'observation&nbsp;:' : 'UTC Date of observation:';

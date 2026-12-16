@@ -1423,6 +1423,8 @@ let translate = (lang) => {
     let frContent = document.getElementById('fr-content');
 
     let fullContent = document.getElementById('full-content');
+
+    document.querySelector('html').lang = (lang === 'FR') ? 'fr' : 'en';
     if (lang === 'FR') {
         // enContent.style.display = 'none';
         // frContent.style.display = 'block';

@@ -741,10 +741,12 @@ let translate = (lang) => {
         // enContent.style.display = 'none';
         // frContent.style.display = 'block';
         fullContent.innerHTML = frContent.innerHTML;
+		document.querySelector('html').lang = 'fr';
     } else {
         // enContent.style.display = 'block';
         // frContent.style.display = 'none';
         fullContent.innerHTML = enContent.innerHTML;
+		document.querySelector('html').lang = 'en';
     }
         // The title
     document.getElementsByTagName('title')[0].innerHTML =
@@ -771,7 +773,7 @@ window.onload = () => { // Important: window.onload
         langToUse = userLang;
         console.log(`Lang to use will be ${langToUse}`);
     }
-    if (langToUse !== 'FR') { // Then switch to French, default is EN.
+    if (langToUse !== 'FR') { // If not French, default is EN.
         langToUse = 'EN';
     }
     translate(langToUse);

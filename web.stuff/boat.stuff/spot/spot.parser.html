@@ -1188,6 +1188,8 @@ let getQueryParameterByName = (name, url) => {
 
 let translate = (lang) => {
 
+  document.querySelector('html').lang = (lang === 'FR') ? 'fr' : 'en';
+
   switch (lang) {
     case 'FR':
       document.title = "Analyseur de bulletins SPOT";

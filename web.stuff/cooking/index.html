@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"> <!-- not only -->
 <!-- Multilang, and printable -->
 <head>
 	<meta charset="UTF-8">
@@ -369,6 +369,8 @@
     };
 
     let translate = (lang) => {
+        document.querySelector('html').lang = (lang === 'FR') ? 'fr' : 'en';
+
         let enContent = document.getElementById('en-content');
         let frContent = document.getElementById('fr-content');
 
@@ -377,10 +379,12 @@
             // enContent.style.display = 'none';
             // frContent.style.display = 'block';
             fullContent.innerHTML = frContent.innerHTML;
+		    document.querySelector('html').lang = 'fr';
         } else {
             // enContent.style.display = 'block';
             // frContent.style.display = 'none';
             fullContent.innerHTML = enContent.innerHTML;
+		    document.querySelector('html').lang = 'en';
         }
     };
 

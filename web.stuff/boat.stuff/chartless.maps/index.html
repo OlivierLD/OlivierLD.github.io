@@ -5,15 +5,19 @@
 	<title>Chartless Maps and friends</title>
 	<link rel="icon" type="image/jpg" href="./sailboat.jpg">
 
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+  	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+  	<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
 
 	<style type="text/css">
 html {
 	font-family: "Courier New"
 	/* font-family: "Verdana", "Andika", "Courier New", monospace; */
 }
-
+code {
+	font-family: "Courier New";
+	font-size: 1.2rem;
+	font-weight: bold;
+}
 .html-01 {
 	background-color: white;
 	color: black;
@@ -141,6 +145,7 @@ button:disabled {
   Il s'agit ici de d&eacute;finir - d'essayer au moins - de quelle genre de cartographie on peut disposer &agrave; bord sans avoir &agrave; s'abonner
   &agrave; des services de cartographie. Quelles sont les possibilit&eacute;s, quelles sont les limites ?..
   <hr/>
+  <h2>L'&eacute;tat du probl&egrave;me</h2>
   <div style="display: grid; grid-template-columns: auto 30%;">
     <div>
       On veut pouvoir
@@ -161,7 +166,7 @@ button:disabled {
         Le programme associ&eacute; est capable de d&eacute;tecter collisions et proximit&eacute;s&nbsp;; quand celles-ci sont d&eacute;tect&eacute;es, on ressort ses cartes en papier.
       </p>
       On compare ce concept &agrave; ce qu'on peut faire avec OpenStreetMap et OpenSeaMap, qui sont des services gratuits, mais qui n&eacute;cessitent une connexion internet.<br/>
-      Avec les Chartless Maps (d&eacute;finies en <code>yaml</code>, voir &agrave; droite. On fournit des outils graphiques pour ce genre de travail), on n'a pas besoin d'internet (ce qui permet aussi de ne pas &ecirc;tre &agrave; la merci de philanthropes comme Adolf Musk), mais il faut avoir prepar&eacute; ses cartes &agrave; l'avance.<br/>
+      Avec les Chartless Maps (d&eacute;finies en <code>yaml</code>, comme d&eacute;j&agrave; dit&nbsp;; on fournit des outils graphiques pour ce genre de travail), on n'a pas besoin d'internet en mer (ce qui permet aussi de ne pas &ecirc;tre &agrave; la merci de philanthropes comme Adolf Musk), mais il faut avoir prepar&eacute; ses cartes &agrave; l'avance.<br/>
       Les d&eacute;tection d'obstacles sont possibles.
       <br/>
       L'id&eacute;al serait de pouvoir disposer des cartes OpenStreetMap et OpenSeaMap en mode hors-ligne, on y travaille...<br/>
@@ -173,6 +178,7 @@ button:disabled {
         <li><a href="https://www.openstreetmap.org/" target="_blank">OpenStreetMap</a></li>
         <li><a href="https://www.openseamap.org/" target="_blank">OpenSeaMap</a></li>
         <li><a href="https://map.openseamap.org/weather.php?zoom=11.91&lon=-4.67565&lat=48.51490" target="_blank">OpenSeaMap current weather</a></li>
+		<li><a href="https://opencpn.org/" target="_blank">OpenCPN</a>, Chart Plotter Navigation Software</li>
       </ul>
     </div>
 
@@ -270,6 +276,8 @@ button:disabled {
 </div>
 <hr/>
 <div class="html-doc-section">
+  <h2>R&eacute;flexions, solutions, conclusions, etc.</h2>
+  <h3>Cette section n'est pas d&eacute;finitive !!</h3>
   Il n'est pas &eacute;vident que la config n&eacute;cessaire &agrave; l'affichage off-line des cartes OpenStreetMap et OpenSeaMap soit plus sobre que celle qui est n&eacute;cessaire pour OpenCPN... Il faut bien que les donn&eacute;es
   viennent de quelque part.<br/>
   Pour le moment, on peut r&eacute;sumer les options &agrave; ceci :
@@ -286,7 +294,9 @@ button:disabled {
   Dans les deux cas, on peut se passer d'internet, mais il faut pr&eacute;parer - ou t&eacute;l&eacute;charger - les cartes &agrave; l'avance.<br/>
 </div>
 <hr/>
-Et la suite arrive !
+	<div class="html-doc-section">
+		Et la suite arrive ! Repassez jeter un coup d'&oelig;il !
+	</div>
 <hr/>
 <i>&copy; OlivSoft, 2026</i>
 
