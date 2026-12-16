@@ -13,6 +13,9 @@ html {
 	font-family: "Courier New";
 	/* font-family: "Verdana", "Andika", "Courier New", monospace; */
 }
+body {
+	width: 98vw;
+}
 code {
 	font-family: "Courier New";
 	font-size: 1.2rem;
@@ -138,10 +141,16 @@ button:disabled {
 }
 
 @media screen and (width <= 1000px) {
+	body {
+		width: 150vw;
+	}
 	.map-and-mouse-position {
 		display: grid;
 		grid-template-columns: auto;
 		/* justify-content: space-evenly; */
+	}
+	body {
+		width: 150vw;
 	}
 }
 	</style>
