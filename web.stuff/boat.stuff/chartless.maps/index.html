@@ -10,7 +10,7 @@
 
 	<style type="text/css">
 html {
-	font-family: "Courier New"
+	font-family: "Courier New";
 	/* font-family: "Verdana", "Andika", "Courier New", monospace; */
 }
 code {
@@ -131,6 +131,19 @@ button:disabled {
     height: 40vw;
 }
 
+.map-and-mouse-position {
+	display: grid;
+	grid-template-columns: auto auto;
+	justify-content: space-evenly;
+}
+
+@media screen and (width <= 1000px) {
+	.map-and-mouse-position {
+		display: grid;
+		grid-template-columns: auto;
+		/* justify-content: space-evenly; */
+	}
+}
 	</style>
 
   	<script type="text/javascript" src="../../../webcomponents/utils/NavigationHelper.js"></script>  <!-- TW, current, etc -->
@@ -207,7 +220,7 @@ button:disabled {
 		</select>
 </div-->
 
-<div style="display: grid; grid-template-columns: auto auto; justify-content: space-evenly;">
+<div class="map-and-mouse-position">
 
 	<div style="margin: 5px;">
 		<!-- The open map container -->
