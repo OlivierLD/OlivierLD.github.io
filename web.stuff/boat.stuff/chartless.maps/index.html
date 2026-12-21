@@ -232,6 +232,11 @@ button:disabled {
 <div class="map-and-mouse-position">
 
 	<div style="margin: 5px;">
+
+		<div style="margin: 5px;">
+			<h3 style="margin: 0;">Chartless Map, avec OpenSeaMap (on-line) :</h3>
+			Zommer pour les d&eacute;tails d'OpenSeaMap
+		</div>
 		<!-- The open map container -->
 		<div id="mapid" class="map-content" style="width: 1000px; height: 600px; box-shadow: 4px 4px 8px grey, 0 0 25px white, 0 0 7px cyan;"></div>
 		<div style="padding: 5px; border: 3px solid silver; border-radius: 5px; margin-top: 5px; box-shadow: 4px 4px 8px grey, 0 0 25px white, 0 0 7px cyan;">
@@ -260,6 +265,9 @@ button:disabled {
 	</div>
 
 	<div class="chart-container" style="border: 1px solid silver; border-radius: 5px; padding: 5px 0px; width: 1000px; height: 600px; box-shadow: 4px 4px 8px grey, 0 0 25px white, 0 0 7px cyan;">
+		<div style="margin: 5px;">
+			<h3 style="margin: 0;">Chartless Map, seulement :</h3>
+		</div>
 		<chartless-map id="chartless-map-01"
 								class="chart-only chartless-map-01"
 								center-lat="47.0"
@@ -294,8 +302,28 @@ button:disabled {
 		<input type="checkbox" onchange="plotMarkers(this);" checked>Plot Markers
 		<input type="checkbox" onchange="distBearing(this);">Dist &amp; Bearings
 	</div>
-
 </div>
+
+<!-- Images -->
+<div style="margin-left: 65px; margin-top: 10px;">
+	<div style="margin: 5px;">
+		<h3 style="margin: 0;">OpenCPN, OpenSeaMap KAP chart (gratuites):</h3>
+	</div>
+	<div class="chart-container" style="border: 1px solid silver; border-radius: 5px; padding: 5px 0px; width: 1000px; height: 600px; box-shadow: 4px 4px 8px grey, 0 0 25px white, 0 0 7px cyan;">
+		<img id="opencpn-chart" class="chart-only" src="./OpenCPN-02.png" width="1000" height="600" alt="OpenCPN Chart"/>
+	</div>
+</div>
+
+<div style="margin-left: 65px; margin-top: 10px;">
+	<div style="margin: 5px;">
+		<h3 style="margin: 0;">OpenCPN, ENC chart (payantes):</h3>
+	</div>
+	<div class="chart-container" style="border: 1px solid silver; border-radius: 5px; padding: 5px 0px; width: 1000px; height: 600px; box-shadow: 4px 4px 8px grey, 0 0 25px white, 0 0 7px cyan;">
+		<img id="opencpn-chart-2" class="chart-only" src="./OpenCPN-01.png" width="1000" height="600" alt="OpenCPN Chart"/>
+	</div>
+</div>
+<!-- End of images -->
+
 <hr/>
 <div class="html-doc-section">
   <h2>R&eacute;flexions, solutions, conclusions, etc.</h2>
