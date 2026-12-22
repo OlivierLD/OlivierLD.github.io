@@ -60,7 +60,7 @@ const SKY_MAP_TAG_NAME = 'sky-map';
  * - Latitude (Observer)
  * - LHA Aries
  * - Displayable star names
- * 
+ *
  * Compare to https://www.stelvision.com/astro/carte-ciel/
  *            https://astronomes.com/carte-du-ciel/
  */
@@ -227,9 +227,9 @@ class SkyMap extends HTMLElement {
 		this._previousClassName = "";
 		this.skyMapColorConfig = skyMapDefaultColorConfig;
 
-		this.doAFter = function(sunPath, context) { 
+		this.doAFter = function(sunPath, context) {
 			// Do-nothing by default; Callback, after drawing. Takes 'this' and the context as parameter.
-		};  
+		};
 	}
 
 	// Called whenever the custom element is inserted into the DOM.
@@ -974,8 +974,18 @@ class SkyMap extends HTMLElement {
 						context.strokeStyle = this.skyMapColorConfig.constellationLineColor;
 						context.lineWidth = 0.5;
 						// (this._type === MapType.STARFINDER_TYPE ? 1 : -1 )
-						context.moveTo((this.canvas.width / 2) - p1.x, (this.canvas.height / 2) + p1.y);
-						context.lineTo((this.canvas.width / 2) - p2.x, (this.canvas.height / 2) + p2.y);
+						// Check length of the line (no line from one side to the other)
+						let X1 = (this.canvas.width / 2) - p1.x;
+						let Y1 = (this.canvas.height / 2) + p1.y;
+						let X2 = (this.canvas.width / 2) - p2.x;
+						let Y2 = (this.canvas.height / 2) + p2.y;
+						let lineLength = Math.sqrt(Math.pow(X2 - X1, 2) + Math.pow(Y2 - Y1, 2));
+						if (lineLength / radius > 0.5) {
+						    console.log(`Line Length:${lineLength} (${lineLength / radius})`);
+						} else {
+                            context.moveTo(X1, Y1);
+                            context.lineTo(X2, Y2);
+						}
 
 						context.stroke();
 						context.closePath();
